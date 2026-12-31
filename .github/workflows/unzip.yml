@@ -1,0 +1,11 @@
+name: unzip-site
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    if: "!contains(github.event.head_commit.message, 'unpacked')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: "unzip -o site.zip && rm site.zip && rm -rf .github && git config user.name wajha && git config user.email wajha@users.noreply.github.com && git add -A && git commit -m unpacked && git push"
